@@ -20,8 +20,8 @@
             </div>
             <div class="navbar-right">
                 <div class="user-menu">
-                    <span class="user-name">Admin</span>
-                    <div class="user-avatar">A</div>
+                    <span class="user-name">James Billy Vasig</span>
+                    <div class="user-avatar">JB</div>
                 </div>
             </div>
         </div>
@@ -32,24 +32,24 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-content">
                 <nav class="sidebar-nav">
-                    <a href="/" class="nav-item <?php echo (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '/music') === false && $_SERVER['REQUEST_URI'] === '/') ? 'active' : ''; ?>">
+                    <a href="/" class="nav-item <?php echo (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '/music') === false && $_SERVER['REQUEST_URI'] === '/') ? 'active' : ''; ?>" data-tooltip="Dashboard">
                         <span class="nav-icon">🏠</span>
                         <span class="nav-text">Dashboard</span>
                     </a>
-                    <a href="/music" class="nav-item <?php echo (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '/music') !== false) ? 'active' : ''; ?>">
+                    <a href="/music" class="nav-item <?php echo (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '/music') !== false) ? 'active' : ''; ?>" data-tooltip="Song Lyrics">
                         <span class="nav-icon">🎵</span>
                         <span class="nav-text">Song Lyrics</span>
                     </a>
-                    <a href="/music" class="nav-item">
+                    <a href="/music" class="nav-item" data-tooltip="Add New Song">
                         <span class="nav-icon">➕</span>
                         <span class="nav-text">Add New Song</span>
                     </a>
-                    <a href="/music" class="nav-item">
+                    <a href="/music" class="nav-item" data-tooltip="Statistics">
                         <span class="nav-icon">📊</span>
                         <span class="nav-text">Statistics</span>
                     </a>
                     <div class="nav-divider"></div>
-                    <a href="#" class="nav-item">
+                    <a href="#" class="nav-item" data-tooltip="Settings">
                         <span class="nav-icon">⚙️</span>
                         <span class="nav-text">Settings</span>
                     </a>
