@@ -144,7 +144,38 @@ php public/test.php
 ```
 
 ## Database
-- SQL Export: `database/stunneryppcorp_db.sql`
+
+### Export Database
+You can export the database using one of these methods:
+
+#### Method 1: Using Export Script (Recommended)
+```bash
+php database/export.php
+```
+This will create `database/stunneryppcorp_db.sql`
+
+#### Method 2: Using mysqldump (Command Line)
+```bash
+mysqldump -h localhost -u root stunneryppcorp_db > database/stunneryppcorp_db.sql
+```
+
+#### Method 3: Using phpMyAdmin (XAMPP)
+1. Open phpMyAdmin: `http://localhost/phpmyadmin`
+2. Select database: `stunneryppcorp_db`
+3. Click "Export" tab
+4. Choose "Quick" or "Custom" method
+5. Click "Go" to download SQL file
+
+#### Method 4: Using MySQL Workbench
+1. Open MySQL Workbench
+2. Connect to your database
+3. Server → Data Export
+4. Select `stunneryppcorp_db`
+5. Choose export location
+6. Start Export
+
+### Database Files
+- SQL Export: `database/stunneryppcorp_db.sql` (run export script to generate)
 - Migrations: `database/migrations/`
 - Seeders: `database/seeders/`
 

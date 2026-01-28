@@ -146,11 +146,39 @@ php -r "require 'config/config.php'; require 'src/utils/Database.php'; \$db = Da
 - Migrations track what's been run in `migrations` table
 - To re-run, delete from `migrations` table or drop and recreate database
 
+## Exporting Database
+
+### Method 1: Using Export Script
+```bash
+php database/export.php
+```
+This will create `database/stunneryppcorp_db.sql`
+
+### Method 2: Using mysqldump
+```bash
+mysqldump -h localhost -u root stunneryppcorp_db > database/stunneryppcorp_db.sql
+```
+
+### Method 3: Using phpMyAdmin
+1. Open: `http://localhost/phpmyadmin`
+2. Select database: `stunneryppcorp_db`
+3. Click "Export" tab
+4. Choose "Quick" method
+5. Click "Go" to download
+
+### Method 4: Using MySQL Workbench
+1. Open MySQL Workbench
+2. Connect to database
+3. Server → Data Export
+4. Select `stunneryppcorp_db`
+5. Export to file
+
 ## Next Steps
 
 Now that database is working:
 1. ✅ Test the MVC structure
-2. ✅ View users in browser
-3. ✅ Start building your exam features!
+2. ✅ View songs in browser
+3. ✅ Export database for submission
+4. ✅ Start building your exam features!
 
 Happy coding! 🚀

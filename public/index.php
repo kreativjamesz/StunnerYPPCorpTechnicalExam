@@ -19,6 +19,10 @@ require_once __DIR__ . '/../src/utils/Helper.php';
 // Simple routing
 $request_uri = $_SERVER['REQUEST_URI'];
 $script_name = $_SERVER['SCRIPT_NAME'];
+
+// Remove query string from URI for routing
+$request_uri = strtok($request_uri, '?');
+
 $path = str_replace(dirname($script_name), '', $request_uri);
 $path = trim($path, '/');
 

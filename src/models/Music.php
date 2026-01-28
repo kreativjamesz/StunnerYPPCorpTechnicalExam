@@ -10,6 +10,18 @@ class Music extends BaseModel {
     protected $table = 'musics';
     
     /**
+     * Find all records (overridden to add ordering)
+     */
+    public function findAll($limit = null, $offset = 0) {
+        $sql = "SELECT * FROM {$this->table} ORDER BY created_at DESC";
+        if ($limit) {
+            $sql .= " LIMIT $limit OFFSET $offset";
+        }
+        $stmt = $this->db->query($sql);
+        return $stmt->fetchAll();
+    }
+    
+    /**
      * Find music by title
      */
     public function findByTitle($title) {
@@ -57,6 +69,15 @@ class Music extends BaseModel {
         $searchTerm = "%$query%";
         $stmt->execute([$searchTerm, $searchTerm, $searchTerm, $searchTerm]);
         return $stmt->fetchAll();
+    }
+    
+    /**
+     * Count total records
+     */
+    public function countAll() {
+        $stmt = $this->db->query("SELECT COUNT(*) as total FROM {$this->table}");
+        $result = $stmt->fetch();
+        return (int)$result['total'];
     }
     
     /**

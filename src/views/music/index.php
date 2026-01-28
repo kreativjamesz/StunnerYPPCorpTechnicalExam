@@ -3,6 +3,20 @@
     <p class="page-description">Manage your song lyrics collection</p>
 </div>
 
+<?php 
+$success = Helper::getFlash('success');
+$error = Helper::getFlash('error');
+if ($success): ?>
+    <div class="alert alert-success">
+        <?php echo htmlspecialchars($success); ?>
+    </div>
+<?php endif; ?>
+<?php if ($error): ?>
+    <div class="alert alert-error">
+        <?php echo htmlspecialchars($error); ?>
+    </div>
+<?php endif; ?>
+
 <!-- Statistics Cards -->
 <div class="stats-grid">
     <div class="stat-card">
@@ -39,51 +53,37 @@
 <div class="content-card">
     <div class="card-header">
         <h2>All Songs</h2>
-        <button class="btn btn-primary">Add New Song</button>
+        <a href="/music/create" class="btn btn-primary">Add New Song</a>
     </div>
     
     <div class="table-container">
         <table class="data-table">
             <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Title</th>
                     <th>Artist</th>
-                    <th>Album</th>
-                    <th>Genre</th>
-                    <th>Status</th>
-                    <th>Created</th>
+                    <th>Date Created</th>
                     <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (empty($songs)): ?>
                     <tr>
-                        <td colspan="8" class="text-center">
-                            <p style="padding: 40px; color: #999;">No songs found. Run migrations and seeders first!</p>
+                        <td colspan="4" class="text-center">
+                            <p style="padding: 40px; color: #999;">No songs found. <a href="/music/create">Create your first song</a>!</p>
                         </td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($songs as $song): ?>
                         <tr>
-                            <td><?php echo htmlspecialchars($song['id']); ?></td>
                             <td><strong><?php echo htmlspecialchars($song['title']); ?></strong></td>
                             <td><?php echo htmlspecialchars($song['artist']); ?></td>
-                            <td><?php echo htmlspecialchars($song['album'] ?? 'N/A'); ?></td>
-                            <td>
-                                <span class="badge badge-genre"><?php echo htmlspecialchars($song['genre'] ?? 'N/A'); ?></span>
-                            </td>
-                            <td>
-                                <span class="badge badge-<?php echo $song['status'] === 'published' ? 'success' : 'warning'; ?>">
-                                    <?php echo ucfirst($song['status']); ?>
-                                </span>
-                            </td>
                             <td><?php echo date('M d, Y', strtotime($song['created_at'])); ?></td>
                             <td>
                                 <div class="action-buttons">
                                     <a href="/music/show/<?php echo $song['id']; ?>" class="btn btn-sm btn-info">View</a>
-                                    <button class="btn btn-sm btn-warning">Edit</button>
-                                    <button class="btn btn-sm btn-danger">Delete</button>
+                                    <a href="/music/edit/<?php echo $song['id']; ?>" class="btn btn-sm btn-warning">Edit</a>
+                                    <a href="/music/delete/<?php echo $song['id']; ?>" class="btn btn-sm btn-danger">Delete</a>
                                 </div>
                             </td>
                         </tr>
@@ -92,4 +92,9 @@
             </tbody>
         </table>
     </div>
+    
+    <!-- Pagination Component -->
+    <?php if (isset($pagination)): ?>
+        <?php require_once __DIR__ . '/../components/pagination.php'; ?>
+    <?php endif; ?>
 </div>

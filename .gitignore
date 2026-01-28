@@ -3,6 +3,7 @@ vendor/
 node_modules/
 
 # IDE
+.cursorrules
 .idea/
 .vscode/
 *.swp

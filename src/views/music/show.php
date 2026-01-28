@@ -55,7 +55,7 @@
 </div>
 
 <div class="action-bar">
-    <button class="btn btn-primary">Edit Song</button>
-    <button class="btn btn-secondary">Print</button>
-    <button class="btn btn-danger">Delete</button>
+    <a href="/music/edit/<?php echo $song['id']; ?>" class="btn btn-primary">Edit Song</a>
+    <a href="/music/delete/<?php echo $song['id']; ?>" class="btn btn-danger">Delete Song</a>
+    <a href="/music" class="btn btn-secondary">Back to List</a>
 </div>

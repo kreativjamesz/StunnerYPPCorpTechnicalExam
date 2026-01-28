@@ -14,7 +14,7 @@ cp .env.example .env
 ### Step 2: Start PHP Server
 ```bash
 # Navigate to project root
-cd D:\Workspace\@LARAVEL\FullStackDeveloperStunnerTPPCorp
+cd D:\Workspace\FullStackDeveloperStunnerTPPCorp
 
 # Start PHP built-in server
 php -S localhost:8000 -t public
@@ -38,7 +38,7 @@ php -S localhost:8000 -t public
    - Start MySQL (if using database)
 
 2. **Access the app:**
-   - If project is in: `D:\Workspace\@LARAVEL\FullStackDeveloperStunnerTPPCorp\`
+   - If project is in: `D:\Workspace\FullStackDeveloperStunnerTPPCorp\`
    - Open browser: `http://localhost/FullStackDeveloperStunnerTPPCorp/public/`
    - Or if in htdocs: `http://localhost/FullStackDeveloperStunnerTPPCorp/public/`
 
